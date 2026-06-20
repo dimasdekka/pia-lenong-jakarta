@@ -17,6 +17,7 @@ import { isSupabaseConfigured, supabase, mockDb } from '@/lib/supabase';
 interface Transaksi {
   id: string;
   tanggal: string;
+  supplier_id: string;
   supplier_name: string;
   user_name: string;
   total: number;
@@ -55,7 +56,7 @@ export default function LaporanPage() {
           .from('transaksi_pembelian')
           .select(`
             *,
-            supplier_id (nama),
+            supplier_id (id, nama),
             user_id (nama),
             detail_pembelian (barang_id (nama))
           `)
