@@ -191,7 +191,7 @@ export default function DetailPembelianPage() {
         await supabase.from('audit_logs').insert([{
           user_name: currentUser?.nama || 'Staf',
           action: 'CONFIRM_PR',
-          description: `Mengonfirmasi transaksi ${transaction.request_number || transaction.id} (Draft -> Confirmed)`
+          description: `Mengonfirmasi transaksi ${transaction.id} (Draft -> Confirmed)`
         }]);
       } else {
         // Mock stocks update
@@ -241,7 +241,7 @@ export default function DetailPembelianPage() {
         await supabase.from('audit_logs').insert([{
           user_name: currentUser?.nama || 'Manajer',
           action: 'VERIFY_PR',
-          description: `Memverifikasi transaksi ${transaction.request_number || transaction.id} (Confirmed -> Verified)`
+          description: `Memverifikasi transaksi ${transaction.id} (Confirmed -> Verified)`
         }]);
       } else {
         const localTxs = mockDb.get('transaksi_pembelian', []);
